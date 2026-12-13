@@ -26,8 +26,10 @@ cat_rates = compute_categorical_placement_rates(df)
 corr_mat = compute_correlation_matrix(df)
 sal_info = compute_salary_analysis(df)
 
+
 def _get_mean(feat: str, status: str) -> float:
     return float(num_stats.loc[(num_stats["feature"] == feat) & (num_stats["status"] == status), "mean"].iloc[0])
+
 
 st.subheader("1. Academic Performance Patterns")
 st.markdown(
@@ -96,3 +98,37 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+st.markdown('<div class="section-divider"></div>', unsafe_allow_html=True)
+st.subheader("5. Practical Recommendations for Students")
+st.caption(
+    "Below, recommendations **directly observed in this dataset** are explicitly separated from "
+    "**general career best practices** (which involve factors not recorded in the CSV)."
+)
+
+rec1, rec2 = st.columns(2)
+with rec1:
+    st.markdown(
+        f"""
+        <div class="insight-box">
+            <strong>Directly Supported by Dataset Associations</strong><br><br>
+            • <strong>Academic Preparation:</strong> Maintain strong undergraduate (<code>degree_p</code>) and MBA academic consistency. While 10th/12th scores are historical, meeting recruiter academic cutoffs remains strongly associated with placement.<br><br>
+            • <strong>Practical Work Experience:</strong> Students with prior work experience (<code>workex = Yes</code>) showed a substantially higher placement rate (<strong>{workex_tbl['Yes']:.2f}%</strong> vs. <strong>{workex_tbl['No']:.2f}%</strong>). Internships, co-ops, or pre-MBA work experience help bridge the experience gap.<br><br>
+            • <strong>Employability Test Preparation:</strong> Although <code>etest_p</code> alone has a modest linear correlation with placement (<code>r = {corr_mat.loc['etest_p', 'is_placed']:.3f}</code>), aptitude and employability assessments are commonly used as early screening filters.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+with rec2:
+    st.markdown(
+        """
+        <div class="warning-box">
+            <strong>General Career Best Practices (Beyond Dataset Scope)</strong><br><br>
+            • <strong>Technical Skill Development:</strong> Domain-relevant tools (SQL, Python, Excel, financial modeling, analytics, or CRM systems) are not captured in this dataset but are critical for role readiness.<br><br>
+            • <strong>Interview Preparation:</strong> Structured case practice, behavioral storytelling (STAR method), and mock interviews directly influence final offers and compensation—explaining why academic scores alone correlate weakly with salary.<br><br>
+            • <strong>Note:</strong> None of these recommendations guarantee placement, as hiring outcomes also depend on market demand and company-specific criteria.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )

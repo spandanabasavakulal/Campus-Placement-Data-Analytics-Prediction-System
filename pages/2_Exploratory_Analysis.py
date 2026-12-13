@@ -9,6 +9,7 @@ from src.eda import compute_categorical_placement_rates, compute_numerical_by_st
 from src.ui import get_cached_dataset, setup_page
 from src.visualization import (
     plot_academic_boxplot,
+    plot_academic_mean_std,
     plot_categorical_placement_bar,
     plot_correlation_heatmap,
     plot_numerical_histogram,
@@ -74,8 +75,11 @@ with tab_overview:
         st.plotly_chart(plot_numerical_histogram(filtered, chosen_hist), width="stretch")
 
 with tab_academic:
+    stats_df = compute_numerical_by_status(filtered)
+    st.plotly_chart(plot_academic_mean_std(stats_df), width="stretch")
+
     chosen_num = st.selectbox(
-        "Select Academic / Test Metric",
+        "Select Academic / Test Metric for Detailed Distribution",
         NUMERICAL_FEATURES,
         format_func=lambda x: FEATURE_LABELS.get(x, x),
         key="acad_metric",
@@ -84,8 +88,7 @@ with tab_academic:
     with c1:
         st.plotly_chart(plot_academic_boxplot(filtered, chosen_num), width="stretch")
     with c2:
-        st.markdown("#### Summary Statistics by Placement Status")
-        stats_df = compute_numerical_by_status(filtered)
+        st.markdown("#### Mean, Median & Std Dev by Status")
         st.dataframe(stats_df[stats_df["feature"] == chosen_num], width="stretch", hide_index=True)
 
 with tab_cat:
@@ -125,9 +128,24 @@ with tab_salary:
             sal_cat = st.selectbox(
                 "Compare Placed Salary By",
                 ["specialisation", "workex", "gender", "degree_t"],
+                index=0,
                 format_func=lambda x: FEATURE_LABELS.get(x, x),
             )
             st.plotly_chart(plot_salary_by_category(filtered, sal_cat), width="stretch")
+
+        st.markdown("#### Salary Summary by MBA Specialization (Placed Students Only)")
+        spec_sal_tbl = sal_info["by_specialisation"].reset_index().rename(
+            columns={
+                "specialisation": "MBA Specialization",
+                "count": "Placed Count",
+                "mean": "Mean Salary (INR)",
+                "median": "Median Salary (INR)",
+                "std": "Std Dev (INR)",
+                "min": "Min (INR)",
+                "max": "Max (INR)",
+            }
+        )
+        st.dataframe(spec_sal_tbl, width="stretch", hide_index=True)
 
         if not sal_info["outliers_df"].empty:
             st.markdown(f"#### High-Salary Outliers (> ₹{sal_info['upper_outlier_threshold']:,.0f})")
@@ -135,5 +153,13 @@ with tab_salary:
 
 with tab_corr:
     st.plotly_chart(plot_correlation_heatmap(filtered), width="stretch")
+    st.markdown(
+        """
+        **Correlation Interpretation:**
+        - Earlier academic scores (`ssc_p`, `hsc_p`, `degree_p`) show the strongest positive linear association with placement (`is_placed`).
+        - `etest_p` and `mba_p` have weak linear correlation with placement status, meaning they do not separate placed vs. unplaced students linearly on their own.
+        - Correlation indicates statistical co-movement in this cohort, **not** direct causation.
+        """
+    )
     st.markdown("#### IQR Outlier Summary (Full Filtered Cohort)")
     st.dataframe(detect_outliers_iqr(filtered), width="stretch", hide_index=True)

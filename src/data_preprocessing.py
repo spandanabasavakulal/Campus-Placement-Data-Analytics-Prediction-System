@@ -120,8 +120,12 @@ def split_data(
     )
 
 
-def build_preprocessor(scale_numerical: bool = True) -> ColumnTransformer:
+def build_preprocessor(
+    scale_numerical: bool = True,
+    categorical_features: list[str] | None = None,
+) -> ColumnTransformer:
     """Build an unfitted ColumnTransformer for numerical and categorical features."""
+    cat_cols = categorical_features if categorical_features is not None else CATEGORICAL_FEATURES
     num_steps: list[tuple[str, Any]] = [
         ("imputer", SimpleImputer(strategy="median")),
     ]
@@ -147,7 +151,7 @@ def build_preprocessor(scale_numerical: bool = True) -> ColumnTransformer:
     return ColumnTransformer(
         transformers=[
             ("num", num_pipeline, NUMERICAL_FEATURES),
-            ("cat", cat_pipeline, CATEGORICAL_FEATURES),
+            ("cat", cat_pipeline, cat_cols),
         ],
         remainder="drop",
         verbose_feature_names_out=False,

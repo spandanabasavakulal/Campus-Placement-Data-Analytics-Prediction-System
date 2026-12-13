@@ -109,8 +109,9 @@ def plot_salary_distribution(df: pd.DataFrame) -> go.Figure:
         nbins=22,
         marginal="box",
         color_discrete_sequence=[ACCENT_BLUE],
-        labels={"salary": "Annual Salary (INR)"},
+        labels={"salary": "Annual Salary (INR ₹)"},
     )
+    fig.update_xaxes(tickprefix="₹", tickformat=",")
     return _apply_clean_layout(
         fig, f"Salary Distribution Among Placed Students (n = {len(placed)})", height=420
     )
@@ -126,9 +127,10 @@ def plot_salary_by_category(df: pd.DataFrame, col: str) -> go.Figure:
         y="salary",
         color=col,
         points="all",
-        labels={col: label, "salary": "Annual Salary (INR)"},
+        labels={col: label, "salary": "Annual Salary (INR ₹)"},
     )
-    return _apply_clean_layout(fig, f"Placed Salary by {label}", height=400)
+    fig.update_yaxes(tickprefix="₹", tickformat=",")
+    return _apply_clean_layout(fig, f"Placed Students' Salary by {label}", height=400)
 
 
 def plot_correlation_heatmap(df: pd.DataFrame) -> go.Figure:
@@ -193,3 +195,95 @@ def plot_confusion_matrix(cm: list[list[int]] | np.ndarray, model_name: str) -> 
         labels=dict(x="Predicted Label", y="Actual Label", color="Count"),
     )
     return _apply_clean_layout(fig, f"Confusion Matrix — {model_name}", height=380)
+
+
+def plot_academic_mean_std(num_stats_df: pd.DataFrame) -> go.Figure:
+    """Grouped bar chart of mean academic/test scores with ±1 SD error bars by status."""
+    fig = go.Figure()
+    for status_val, color in [("Placed", PLACED_COLOR), ("Not Placed", NOT_PLACED_COLOR)]:
+        sub = num_stats_df[num_stats_df["status"] == status_val]
+        fig.add_trace(
+            go.Bar(
+                name=status_val,
+                x=sub["label"],
+                y=sub["mean"],
+                error_y=dict(type="data", array=sub["std"], visible=True),
+                marker_color=color,
+                text=sub["mean"].round(1),
+                textposition="outside",
+                hovertemplate=(
+                    "<b>%{x}</b><br>"
+                    f"Status: {status_val}<br>"
+                    "Mean: %{y:.2f}%<br>"
+                    "Median: %{customdata[0]:.2f}%<br>"
+                    "Std Dev: %{customdata[1]:.2f}<extra></extra>"
+                ),
+                customdata=np.stack([sub["median"], sub["std"]], axis=-1),
+            )
+        )
+    fig.update_layout(barmode="group", yaxis_title="Percentage / Score (%)", yaxis_range=[0, 105])
+    return _apply_clean_layout(fig, "Academic & Test Score Comparison (Mean ± 1 SD)", height=430)
+
+
+def plot_calibration_curves(
+    results: list[dict],
+    curve_key: str = "cv_calibration_curve",
+    title: str = "Probability Calibration Curve (5-Fold Out-of-Fold CV)",
+) -> go.Figure:
+    """Plot reliability/calibration curves comparing predicted probabilities vs observed frequency."""
+    fig = go.Figure()
+    fig.add_trace(
+        go.Scatter(
+            x=[0, 1],
+            y=[0, 1],
+            mode="lines",
+            name="Perfect Calibration",
+            line=dict(dash="dash", color="#94A3B8", width=2),
+        )
+    )
+    palette = ["#10B981", "#3B82F6", "#8B5CF6", "#F59E0B", "#EF4444"]
+    brier_key = "cv_brier_score" if curve_key == "cv_calibration_curve" else "test_brier_score"
+
+    for idx, row in enumerate(results):
+        curve = row.get(curve_key, {})
+        prob_pred = curve.get("prob_pred", [])
+        prob_true = curve.get("prob_true", [])
+        if not prob_pred:
+            continue
+        brier = row.get(brier_key, 0.0)
+        fig.add_trace(
+            go.Scatter(
+                x=prob_pred,
+                y=prob_true,
+                mode="lines+markers",
+                name=f"{row['model_name']} (Brier={brier:.3f})",
+                line=dict(color=palette[idx % len(palette)], width=2.2),
+                hovertemplate=(
+                    f"<b>{row['model_name']}</b><br>"
+                    "Mean Predicted Prob: %{x:.3f}<br>"
+                    "Observed Placement Freq: %{y:.3f}<extra></extra>"
+                ),
+            )
+        )
+    fig.update_xaxes(title="Mean Predicted Probability (Placed)", range=[0, 1])
+    fig.update_yaxes(title="Observed Fraction of Placed Students", range=[0, 1])
+    return _apply_clean_layout(fig, title, height=440)
+
+
+def plot_probability_breakdown(placed_prob: float, not_placed_prob: float) -> go.Figure:
+    """Horizontal bar chart visualizing calibrated class probabilities."""
+    fig = go.Figure(
+        data=[
+            go.Bar(
+                y=["Not Placed", "Placed"],
+                x=[not_placed_prob, placed_prob],
+                orientation="h",
+                marker_color=[NOT_PLACED_COLOR, PLACED_COLOR],
+                text=[f"{not_placed_prob:.2f}%", f"{placed_prob:.2f}%"],
+                textposition="auto",
+                hovertemplate="%{y}: <b>%{x:.2f}%</b><extra></extra>",
+            )
+        ]
+    )
+    fig.update_xaxes(title="Calibrated Probability (%)", range=[0, 105])
+    return _apply_clean_layout(fig, "Predicted Outcome Probability Breakdown", height=250)
