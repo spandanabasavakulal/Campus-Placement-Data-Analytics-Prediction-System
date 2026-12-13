@@ -1,4 +1,4 @@
-# 🎓 Campus Placement Data Analytics & Prediction System
+# Campus Placement Data Analytics & Prediction System
 
 ### An End-to-End Data Science and Machine Learning Web Application
 
@@ -10,7 +10,7 @@
 
 ---
 
-## 📌 1. Project Overview
+## 1. Project Overview
 
 The **Campus Placement Data Analytics & Prediction System** is an interactive, end-to-end Data Science and Machine Learning application developed using Python, Scikit-learn, Plotly, and Streamlit.
 
@@ -28,7 +28,7 @@ The primary objective is to transform historical student recruitment records int
 
 ---
 
-## 🎯 2. Project Objectives
+## 2. Project Objectives
 
 The major objectives of this project are:
 
@@ -45,7 +45,7 @@ The major objectives of this project are:
 
 ---
 
-## 🗂️ 3. Dataset Information
+## 3. Dataset Information
 
 The project uses the **Campus Recruitment / Factors Affecting Campus Placement dataset** obtained from Kaggle.
 
@@ -109,7 +109,7 @@ The remaining 12 student attributes are used as model input features.
 
 ---
 
-## ⚙️ 4. Technologies & Tools Used
+## 4. Technologies & Tools Used
 
 ### Programming Language
 - Python
@@ -151,7 +151,7 @@ The remaining 12 student attributes are used as model input features.
 
 ---
 
-## 🏗️ 5. System Architecture
+## 5. System Architecture
 
 The application follows a structured machine learning workflow, starting from raw data collection and ending with an interactive prediction dashboard.
 
@@ -221,7 +221,7 @@ The application follows a structured machine learning workflow, starting from ra
 
 ---
 
-## 🔬 6. Data Preprocessing & Feature Engineering
+## 6. Data Preprocessing & Feature Engineering
 
 Data preprocessing is an important stage of the machine learning pipeline.
 
@@ -267,7 +267,7 @@ The split uses `random_state=42` to ensure reproducibility.
 
 ---
 
-## 🤖 7. Machine Learning Algorithms
+## 7. Machine Learning Algorithms
 
 Five classification algorithms are trained and evaluated.
 
@@ -295,7 +295,7 @@ A distance-based classification algorithm that predicts the class of a student b
 
 ---
 
-## 📊 8. Model Evaluation & Performance
+## 8. Model Evaluation & Performance
 
 All five algorithms are evaluated using identical stratified training and testing splits.
 
@@ -343,7 +343,7 @@ These results represent performance on a small historical dataset and should not
 
 ---
 
-## 📈 9. Probability Calibration
+## 9. Probability Calibration
 
 The project implements probability calibration to improve the interpretation of predicted placement probabilities.
 
@@ -369,7 +369,7 @@ Lower Brier Scores indicate better probabilistic performance.
 
 ---
 
-## ⚖️ 10. Fairness & Bias Analysis
+## 10. Fairness & Bias Analysis
 
 The application includes a diagnostic fairness analysis to examine differences in historical placement outcomes across gender groups.
 
@@ -395,7 +395,7 @@ Gender must not be used for real recruitment screening or automated hiring decis
 
 ---
 
-## 🖥️ 11. Application Modules & Features
+## 11. Application Modules & Features
 
 The project contains six interactive Streamlit modules.
 
@@ -498,7 +498,7 @@ Features:
 
 ---
 
-## 📁 12. Project Folder Structure
+## 12. Project Folder Structure
 
 ```text
 CAMPUS PLACEMENT DATA ANALYTICS &
@@ -549,7 +549,7 @@ PREDICTION SYSTEM/
 
 ---
 
-## 🚀 13. Installation & Setup
+## 13. Installation & Setup
 
 Follow these steps to run the project locally.
 
@@ -615,7 +615,7 @@ http://localhost:8501
 
 ---
 
-## 🔄 14. Model Training
+## 14. Model Training
 
 The trained machine learning pipeline is stored in the `models/` directory.
 
@@ -631,7 +631,7 @@ This process runs the model training workflow and regenerates the saved model an
 
 ---
 
-## 📦 15. Model Persistence
+## 15. Model Persistence
 
 The project uses Joblib to save the trained Scikit-learn pipeline.
 
@@ -649,7 +649,7 @@ Saving the complete pipeline allows the application to reuse the fitted preproce
 
 ---
 
-## 🔍 16. Key Findings
+## 16. Key Findings
 
 The exploratory analysis identifies several patterns in the historical recruitment dataset.
 
@@ -664,7 +664,7 @@ These findings are specific to the dataset and should not be generalized automat
 
 ---
 
-## ⚠️ 17. Project Limitations
+## 17. Project Limitations
 
 Although the application provides useful analytical insights, it has several limitations.
 
@@ -697,7 +697,7 @@ Salary is available only for placed students in this dataset. Therefore, the pro
 
 ---
 
-## 🔐 18. Responsible Use & Ethical Considerations
+## 18. Responsible Use & Ethical Considerations
 
 This application is developed for academic learning, data analysis, and educational demonstration.
 
@@ -711,7 +711,7 @@ Important considerations:
 
 ---
 
-## 🔮 19. Future Enhancements
+## 19. Future Enhancements
 
 Potential future improvements include:
 
@@ -728,7 +728,7 @@ These are potential extensions and are not claimed as currently implemented feat
 
 ---
 
-## 👩‍💻 20. Author & Project Information
+## 20. Author & Project Information
 
 **Project Name:** Campus Placement Data Analytics & Prediction System
 
@@ -744,7 +744,7 @@ These are potential extensions and are not claimed as currently implemented feat
 
 ---
 
-## ⭐ 21. Acknowledgements
+## 21. Acknowledgements
 
 - Kaggle for providing the Campus Recruitment dataset.
 - Scikit-learn for machine learning algorithms and evaluation tools.
@@ -753,7 +753,7 @@ These are potential extensions and are not claimed as currently implemented feat
 
 ---
 
-## 📄 22. License
+## 22. License
 
 This project is developed for educational and portfolio purposes. The dataset is sourced from Kaggle and remains subject to its original licensing and usage terms.
 
