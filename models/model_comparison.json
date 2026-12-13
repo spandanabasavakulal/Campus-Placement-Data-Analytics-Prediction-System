@@ -1,0 +1,289 @@
+{
+  "best_model_name": "SVM",
+  "selection_criterion": "Highest 5-fold Stratified CV F1-Score (tie-broken by Test F1 and CV ROC-AUC)",
+  "dataset_size": 215,
+  "train_size": 172,
+  "test_size": 43,
+  "features": [
+    "ssc_p",
+    "hsc_p",
+    "degree_p",
+    "etest_p",
+    "mba_p",
+    "gender",
+    "ssc_b",
+    "hsc_b",
+    "hsc_s",
+    "degree_t",
+    "workex",
+    "specialisation"
+  ],
+  "random_state": 42,
+  "results": [
+    {
+      "model_name": "SVM",
+      "scaled_features": true,
+      "cv_accuracy_mean": 0.8598,
+      "cv_accuracy_std": 0.0805,
+      "cv_f1_mean": 0.896,
+      "cv_f1_std": 0.064,
+      "cv_roc_auc_mean": 0.9216,
+      "cv_roc_auc_std": 0.0543,
+      "test_accuracy": 0.8605,
+      "test_precision": 0.9,
+      "test_recall": 0.9,
+      "test_f1": 0.9,
+      "test_roc_auc": 0.9077,
+      "confusion_matrix": [
+        [
+          10,
+          3
+        ],
+        [
+          3,
+          27
+        ]
+      ],
+      "classification_report": {
+        "Not Placed": {
+          "precision": 0.7692307692307693,
+          "recall": 0.7692307692307693,
+          "f1-score": 0.7692307692307693,
+          "support": 13.0
+        },
+        "Placed": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1-score": 0.9,
+          "support": 30.0
+        },
+        "accuracy": 0.8604651162790697,
+        "macro avg": {
+          "precision": 0.8346153846153846,
+          "recall": 0.8346153846153846,
+          "f1-score": 0.8346153846153846,
+          "support": 43.0
+        },
+        "weighted avg": {
+          "precision": 0.8604651162790697,
+          "recall": 0.8604651162790697,
+          "f1-score": 0.8604651162790697,
+          "support": 43.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n  Not Placed       0.77      0.77      0.77        13\n      Placed       0.90      0.90      0.90        30\n\n    accuracy                           0.86        43\n   macro avg       0.83      0.83      0.83        43\nweighted avg       0.86      0.86      0.86        43\n"
+    },
+    {
+      "model_name": "Logistic Regression",
+      "scaled_features": true,
+      "cv_accuracy_mean": 0.8545,
+      "cv_accuracy_std": 0.0493,
+      "cv_f1_mean": 0.8933,
+      "cv_f1_std": 0.0385,
+      "cv_roc_auc_mean": 0.9402,
+      "cv_roc_auc_std": 0.0397,
+      "test_accuracy": 0.8605,
+      "test_precision": 0.9286,
+      "test_recall": 0.8667,
+      "test_f1": 0.8966,
+      "test_roc_auc": 0.941,
+      "confusion_matrix": [
+        [
+          11,
+          2
+        ],
+        [
+          4,
+          26
+        ]
+      ],
+      "classification_report": {
+        "Not Placed": {
+          "precision": 0.7333333333333333,
+          "recall": 0.8461538461538461,
+          "f1-score": 0.7857142857142857,
+          "support": 13.0
+        },
+        "Placed": {
+          "precision": 0.9285714285714286,
+          "recall": 0.8666666666666667,
+          "f1-score": 0.896551724137931,
+          "support": 30.0
+        },
+        "accuracy": 0.8604651162790697,
+        "macro avg": {
+          "precision": 0.8309523809523809,
+          "recall": 0.8564102564102565,
+          "f1-score": 0.8411330049261083,
+          "support": 43.0
+        },
+        "weighted avg": {
+          "precision": 0.869545957918051,
+          "recall": 0.8604651162790697,
+          "f1-score": 0.8630427311261313,
+          "support": 43.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n  Not Placed       0.73      0.85      0.79        13\n      Placed       0.93      0.87      0.90        30\n\n    accuracy                           0.86        43\n   macro avg       0.83      0.86      0.84        43\nweighted avg       0.87      0.86      0.86        43\n"
+    },
+    {
+      "model_name": "KNN",
+      "scaled_features": true,
+      "cv_accuracy_mean": 0.8314,
+      "cv_accuracy_std": 0.0502,
+      "cv_f1_mean": 0.8857,
+      "cv_f1_std": 0.0332,
+      "cv_roc_auc_mean": 0.8923,
+      "cv_roc_auc_std": 0.0396,
+      "test_accuracy": 0.8372,
+      "test_precision": 0.871,
+      "test_recall": 0.9,
+      "test_f1": 0.8852,
+      "test_roc_auc": 0.8936,
+      "confusion_matrix": [
+        [
+          9,
+          4
+        ],
+        [
+          3,
+          27
+        ]
+      ],
+      "classification_report": {
+        "Not Placed": {
+          "precision": 0.75,
+          "recall": 0.6923076923076923,
+          "f1-score": 0.72,
+          "support": 13.0
+        },
+        "Placed": {
+          "precision": 0.8709677419354839,
+          "recall": 0.9,
+          "f1-score": 0.8852459016393442,
+          "support": 30.0
+        },
+        "accuracy": 0.8372093023255814,
+        "macro avg": {
+          "precision": 0.810483870967742,
+          "recall": 0.7961538461538462,
+          "f1-score": 0.802622950819672,
+          "support": 43.0
+        },
+        "weighted avg": {
+          "precision": 0.8343960990247561,
+          "recall": 0.8372093023255814,
+          "f1-score": 0.835287838353031,
+          "support": 43.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n  Not Placed       0.75      0.69      0.72        13\n      Placed       0.87      0.90      0.89        30\n\n    accuracy                           0.84        43\n   macro avg       0.81      0.80      0.80        43\nweighted avg       0.83      0.84      0.84        43\n"
+    },
+    {
+      "model_name": "Random Forest",
+      "scaled_features": false,
+      "cv_accuracy_mean": 0.8081,
+      "cv_accuracy_std": 0.0759,
+      "cv_f1_mean": 0.8619,
+      "cv_f1_std": 0.0642,
+      "cv_roc_auc_mean": 0.9088,
+      "cv_roc_auc_std": 0.063,
+      "test_accuracy": 0.8605,
+      "test_precision": 0.8529,
+      "test_recall": 0.9667,
+      "test_f1": 0.9062,
+      "test_roc_auc": 0.9385,
+      "confusion_matrix": [
+        [
+          8,
+          5
+        ],
+        [
+          1,
+          29
+        ]
+      ],
+      "classification_report": {
+        "Not Placed": {
+          "precision": 0.8888888888888888,
+          "recall": 0.6153846153846154,
+          "f1-score": 0.7272727272727273,
+          "support": 13.0
+        },
+        "Placed": {
+          "precision": 0.8529411764705882,
+          "recall": 0.9666666666666667,
+          "f1-score": 0.90625,
+          "support": 30.0
+        },
+        "accuracy": 0.8604651162790697,
+        "macro avg": {
+          "precision": 0.8709150326797386,
+          "recall": 0.7910256410256411,
+          "f1-score": 0.8167613636363636,
+          "support": 43.0
+        },
+        "weighted avg": {
+          "precision": 0.8638090895272837,
+          "recall": 0.8604651162790697,
+          "f1-score": 0.8521405919661733,
+          "support": 43.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n  Not Placed       0.89      0.62      0.73        13\n      Placed       0.85      0.97      0.91        30\n\n    accuracy                           0.86        43\n   macro avg       0.87      0.79      0.82        43\nweighted avg       0.86      0.86      0.85        43\n"
+    },
+    {
+      "model_name": "Decision Tree",
+      "scaled_features": false,
+      "cv_accuracy_mean": 0.7666,
+      "cv_accuracy_std": 0.0782,
+      "cv_f1_mean": 0.8333,
+      "cv_f1_std": 0.0627,
+      "cv_roc_auc_mean": 0.7863,
+      "cv_roc_auc_std": 0.1006,
+      "test_accuracy": 0.7442,
+      "test_precision": 0.7714,
+      "test_recall": 0.9,
+      "test_f1": 0.8308,
+      "test_roc_auc": 0.6987,
+      "confusion_matrix": [
+        [
+          5,
+          8
+        ],
+        [
+          3,
+          27
+        ]
+      ],
+      "classification_report": {
+        "Not Placed": {
+          "precision": 0.625,
+          "recall": 0.38461538461538464,
+          "f1-score": 0.47619047619047616,
+          "support": 13.0
+        },
+        "Placed": {
+          "precision": 0.7714285714285715,
+          "recall": 0.9,
+          "f1-score": 0.8307692307692308,
+          "support": 30.0
+        },
+        "accuracy": 0.7441860465116279,
+        "macro avg": {
+          "precision": 0.6982142857142857,
+          "recall": 0.6423076923076924,
+          "f1-score": 0.6534798534798535,
+          "support": 43.0
+        },
+        "weighted avg": {
+          "precision": 0.7271594684385382,
+          "recall": 0.7441860465116279,
+          "f1-score": 0.7235710026407701,
+          "support": 43.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n  Not Placed       0.62      0.38      0.48        13\n      Placed       0.77      0.90      0.83        30\n\n    accuracy                           0.74        43\n   macro avg       0.70      0.64      0.65        43\nweighted avg       0.73      0.74      0.72        43\n"
+    }
+  ]
+}
